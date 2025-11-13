@@ -1,0 +1,244 @@
+/* --- Definición de Colores (Paleta Café y Piel) --- */
+:root {
+    /* Marrones (Café) */
+    --color-primario: #795548;        /* Títulos (Marrón medio) */
+    --color-header-bg: #4E342E;       /* Fondo Header (Marrón oscuro) */
+    --color-header-texto: #FFFFFF;    /* Texto Header (Blanco) */
+    
+    /* Piel / Beige */
+    --color-fondo-body: #F5F5F5;      /* Fondo general (Gris muy claro) */
+    --color-fondo-nav: #EFEBE9;       /* Fondo Nav (Beige/Piel claro) */
+    --color-fondo-main: #FFFFFF;      /* Fondo Contenido (Blanco) */
+    --color-fondo-tabla: #FAFAFA;     /* Fondo cabecera tabla */
+
+    /* Colores de Acento */
+    --color-exito: #4CAF50;          /* Botón (Verde) */
+    --color-error: #D9534F;          /* Botón (Rojo-Terracota) */
+    --color-enlace: #8B4513;         /* Enlaces (SaddleBrown) */
+
+    /* Neutrales */
+    --color-texto: #3E2723;          /* Texto (Marrón muy oscuro) */
+    --color-borde: #D7CCC8;          /* Bordes (Marrón claro/Beige) */
+    --sombra-formulario: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0; 
+    background-color: var(--color-fondo-body); 
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+h1, h2 {
+    color: var(--color-primario);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--color-borde);
+    margin: 30px 0;
+}
+
+/* --- 1. Contenedor Principal (100% Ancho) --- */
+.container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* --- 2. Encabezado ("TIENDA EN LÍNEA") --- */
+.header {
+    padding: 20px 30px;
+    background-color: var(--color-header-bg); 
+    border-bottom: 2px solid #000;
+    text-align: center;
+}
+.header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--color-header-texto); 
+}
+
+/* --- 3. Layout de 2 Columnas (Grid) --- */
+.layout-container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh; 
+}
+
+/* --- 4. Barra de Navegación Izquierda --- */
+.nav-lateral {
+    grid-column: 1;
+    padding: 20px;
+    border-right: 2px solid var(--color-borde);
+    background: var(--color-fondo-nav); 
+}
+.nav-lateral ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.nav-lateral ul li {
+    margin-bottom: 10px;
+}
+.nav-lateral ul li a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--color-enlace);
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+.nav-lateral ul li a:hover {
+    background-color: #D7CCC8; /* Hover de color borde */
+}
+
+/* --- 5. Contenido Principal (Columna Derecha) --- */
+.main-content {
+    grid-column: 2;
+    padding: 30px;
+    background-color: var(--color-fondo-main); 
+}
+
+/* Imagen de inicio (mejorada) */
+.banner-inicio {
+    max-width: 80%; 
+    height: auto;
+    display: block; 
+    margin: 15px auto 25px auto; 
+    border-radius: 12px; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15); 
+    border: 3px solid var(--color-borde); 
+}
+
+
+/* --- Estilos del Formulario --- */
+.formulario-compra {
+    max-width: 600px; 
+    /* Formulario Centrado */
+    margin: 20px auto; 
+    padding: 25px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: var(--color-fondo-main); 
+    box-shadow: var(--sombra-formulario);
+}
+
+.formulario-compra fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.formulario-compra legend {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--color-primario);
+    padding: 0 10px;
+}
+
+/* Campos de texto y selectores */
+.campo {
+    margin-bottom: 15px;
+}
+.campo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 5px;
+    box-sizing: border-box; 
+}
+
+/* Tabla de Productos */
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse; 
+}
+.tabla-productos th,
+.tabla-productos td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+.tabla-productos th {
+    background-color: var(--color-fondo-tabla); 
+}
+
+/* Celda para el precio dinámico */
+.precio-celda {
+    text-align: right;
+    font-weight: bold;
+    color: var(--color-texto);
+    width: 100px;
+}
+
+/* Botones */
+.grupo-botones {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    color: #fff;
+}
+.btn:hover {
+    opacity: 0.85;
+}
+.btn-procesar {
+    background-color: var(--color-exito);
+}
+.btn-cancelar {
+    background-color: var(--color-error);
+}
+
+/* --- 6. Footer (Sección de Contacto) --- */
+.footer-contacto {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-borde);
+    font-size: 0.9rem;
+    color: #555;
+    /* 'text-align: center' centra el h2 y el grupo de p's */
+    text-align: center; 
+}
+
+/* ===== CAMBIO AQUÍ: Hacemos el footer más compacto ===== */
+.footer-contacto h2 {
+    /* Mantenemos el h2 en su propia línea, pero reducimos su margen inferior */
+    margin-bottom: 10px; 
+}
+
+.footer-contacto p {
+    /* 'display: inline-block' pone los párrafos uno al lado del otro */
+    display: inline-block; 
+    /* Separación horizontal entre elementos, en lugar de vertical */
+    margin: 5px 10px; 
+}
+/* ===== FIN DE CAMBIOS ===== */
+
+
+.footer-contacto a {
+    color: var(--color-enlace);
+}

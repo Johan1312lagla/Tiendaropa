@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda en Línea</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <h1>TIENDA EN LÍNEA</h1>
+        </header>
+
+        <div class="layout-container">
+
+            <nav class="nav-lateral">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#formulario">Formulario</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+
+                <section id="inicio">
+                    <h2>Inicio</h2>
+                    <img src="imagenes/ropa.webp" alt="Banner de inicio" class="banner-inicio">
+                    <p>¡Bienvenido a tu nueva tienda de moda favorita!
+
+Estamos encantados de que estés aquí. En nuestra Tienda en Línea, nos dedicamos a seleccionar las mejores tendencias y los productos de más alta calidad para tu guardarropa.
+
+Creemos que el estilo es una forma de expresión, y por eso nuestra colección incluye todo lo que necesitas: desde camisetas cómodas y gorras con estilo, hasta pantalones versátiles y zapatos duraderos. No olvides revisar nuestras bufandas, perfectas para completar cualquier look.
+
+Te invitamos a explorar nuestra lista de Productos. Cuando encuentres algo que te guste, simplemente dirígete a nuestro Formulario de compra para procesar tu pedido de manera rápida y segura. ¡Gracias por elegirnos!</p>
+                </section>
+
+                <hr> <section id="productos">
+                    <h2>Productos:</h2>
+                    <ul>
+                        <li>Camiseta</li>
+                        <li>Gorra</li>
+                        <li>Pantalón</li>
+                        <li>Bufanda</li>
+                        <li>Zapatos</li>
+                    </ul>
+                </section>
+
+                <hr> <section id="formulario">
+                    <h2>Formulario</h2>
+
+                    <form action="procesar.php" method="POST" class="formulario-compra">
+                        
+                        <fieldset>
+                            <legend>Datos personales:</legend>
+                            <div class="campo">
+                                <label for="cedula">Cédula:</label>
+                                <input type="text" id="cedula" name="cedula" pattern="[0-9]+" title="Solo debe ingresar números." required>
+                            </div>
+                            <div class="campo">
+                                <label for="nombres">Apellidos y Nombres:</label>
+                                <input type="text" id="nombres" name="nombres" required>
+                            </div>
+                            <div class="campo">
+                                <label for="fecha">Fecha de Compra:</label>
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Seleccionar producto:</legend>
+                            <table class="tabla-productos">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Precio Unit.</th>
+                                        <th>Cantidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <select name="producto1" class="producto-select" required>
+                                                <option value="" disabled selected>-- Seleccione --</option>
+                                                <option value="12.50|Camiseta">Camiseta</option>
+                                                <option value="8.75|Gorra">Gorra</option>
+                                                <option value="15.00|Pantalón">Pantalón</option>
+                                                <option value="6.25|Bufanda">Bufanda</option>
+                                                <option value="10.00|Zapatos">Zapatos</option>
+                                            </select>
+                                        </td>
+                                        <td class="precio-celda">$0.00</td>
+                                        <td>
+                                            <input type="number" name="cantidad1" min="1" value="1" required>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <select name="producto2" class="producto-select" required>
+                                                <option value="" disabled selected>-- Seleccione --</option>
+                                                <option value="12.50|Camiseta">Camiseta</option>
+                                                <option value="8.75|Gorra">Gorra</option>
+                                                <option value="15.00|Pantalón">Pantalón</option>
+                                                <option value="6.25|Bufanda">Bufanda</option>
+                                                <option value="10.00|Zapatos">Zapatos</option>
+                                            </select>
+                                        </td>
+                                        <td class="precio-celda">$0.00</td>
+                                        <td>
+                                            <input type="number" name="cantidad2" min="1" value="1" required>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <select name="producto3" class="producto-select" required>
+                                                <option value="" disabled selected>-- Seleccione --</option>
+                                                <option value="12.50|Camiseta">Camiseta</option>
+                                                <option value="8.75|Gorra">Gorra</option>
+                                                <option value="15.00|Pantalón">Pantalón</option>
+                                                <option value="6.25|Bufanda">Bufanda</option>
+                                                <option value="10.00|Zapatos">Zapatos</option>
+                                            </select>
+                                        </td>
+                                        <td class="precio-celda">$0.00</td>
+                                        <td>
+                                            <input type="number" name="cantidad3" min="1" value="1" required>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+
+                        <div class="grupo-botones">
+                            <button type="submit" class="btn btn-procesar">Procesar Compra</button>
+                            <button type="reset" class="btn btn-cancelar">Cancelar Compra</button>
+                        </div>
+                        
+                    </form>
+                </section>
+
+                <hr> <footer id="contacto" class="footer-contacto">
+                    <h2>Contacto</h2>
+                    <p>Johan Lagla</p>
+                    <p>Email: <a href="mailto:contact@example.com">johan@gmail.com</a></p>
+                    <p>Teléfono: (593) 99-123-4567</p>
+                    <p>Desarrollado por: [Sofware]</p>
+                </footer>
+
+            </main> </div> </div> <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            const selectoresProducto = document.querySelectorAll(".producto-select");
+
+            function actualizarPrecio(evento) {
+                const selectActual = evento.target;
+                // Parsea el valor. parseFloat ignorará el "|texto"
+                const precio = parseFloat(selectActual.value) || 0;
+                const fila = selectActual.closest("tr");
+                const celdaPrecio = fila.querySelector(".precio-celda");
+                
+                if (celdaPrecio) {
+                    celdaPrecio.textContent = "$" + precio.toFixed(2);
+                }
+            }
+
+            selectoresProducto.forEach(function(selector) {
+                selector.addEventListener("change", actualizarPrecio);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
